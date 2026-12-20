@@ -1,0 +1,299 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>{{ task.title }}</h1>
+    <p>{{ task.description }}</p>
+</section>
+
+<section class="calculator">
+
+    <h2>Выполнение вычислений</h2>
+
+    {% if slug == 'algebra' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Коэффициент a</label>
+            <input type="number" step="any" name="a" required>
+
+            <label>Коэффициент b</label>
+            <input type="number" step="any" name="b" required>
+
+            <label>Коэффициент c</label>
+            <input type="number" step="any" name="c" required>
+
+            <button type="submit">Решить уравнение</button>
+        </form>
+
+    {% elif slug == 'statistics' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Введите числа через пробел</label>
+            <textarea name="numbers" rows="3"
+                      placeholder="Например: 5 8 12 15 20"
+                      required></textarea>
+
+            <button type="submit">Вычислить показатели</button>
+        </form>
+
+    {% elif slug == 'graphs' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Коэффициент a</label>
+            <input type="number" step="any" name="a" required>
+
+            <label>Коэффициент b</label>
+            <input type="number" step="any" name="b" required>
+
+            <label>Коэффициент c</label>
+            <input type="number" step="any" name="c" required>
+
+            <button type="submit">Построить график</button>
+        </form>
+
+    {% elif slug == 'matrices' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <h3>Первая матрица</h3>
+
+            <label>Первая строка</label>
+            <div class="cards">
+                <input type="number" step="any" name="a11" placeholder="a11" required>
+                <input type="number" step="any" name="a12" placeholder="a12" required>
+            </div>
+
+            <label>Вторая строка</label>
+            <div class="cards">
+                <input type="number" step="any" name="a21" placeholder="a21" required>
+                <input type="number" step="any" name="a22" placeholder="a22" required>
+            </div>
+
+            <h3>Вторая матрица</h3>
+
+            <label>Первая строка</label>
+            <div class="cards">
+                <input type="number" step="any" name="b11" placeholder="b11" required>
+                <input type="number" step="any" name="b12" placeholder="b12" required>
+            </div>
+
+            <label>Вторая строка</label>
+            <div class="cards">
+                <input type="number" step="any" name="b21" placeholder="b21" required>
+                <input type="number" step="any" name="b22" placeholder="b22" required>
+            </div>
+
+            <label>Выберите операцию</label>
+            <select name="operation">
+                <option value="add">Сложение</option>
+                <option value="subtract">Вычитание</option>
+                <option value="multiply">Умножение</option>
+            </select>
+
+            <button type="submit">Вычислить</button>
+        </form>
+
+    {% elif slug == 'systems' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <h3>Первое уравнение: a₁x + b₁y = c₁</h3>
+
+            <label>a₁</label>
+            <input type="number" step="any" name="a1" required>
+
+            <label>b₁</label>
+            <input type="number" step="any" name="b1" required>
+
+            <label>c₁</label>
+            <input type="number" step="any" name="c1" required>
+
+            <h3>Второе уравнение: a₂x + b₂y = c₂</h3>
+
+            <label>a₂</label>
+            <input type="number" step="any" name="a2" required>
+
+            <label>b₂</label>
+            <input type="number" step="any" name="b2" required>
+
+            <label>c₂</label>
+            <input type="number" step="any" name="c2" required>
+
+            <button type="submit">Решить систему</button>
+        </form>
+
+    {% elif slug == 'geometry' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Выберите фигуру</label>
+            <select name="shape" id="shape" onchange="changeShape()">
+                <option value="rectangle">Прямоугольник</option>
+                <option value="circle">Круг</option>
+            </select>
+
+            <div id="rectangle-fields">
+                <label>Длина прямоугольника</label>
+                <input type="number" step="any" name="length">
+
+                <label>Ширина прямоугольника</label>
+                <input type="number" step="any" name="width">
+            </div>
+
+            <div id="circle-fields" style="display:none;">
+                <label>Радиус круга</label>
+                <input type="number" step="any" name="radius">
+            </div>
+
+            <button type="submit">Вычислить</button>
+        </form>
+
+    {% elif slug == 'percentages' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Исходное число</label>
+            <input type="number" step="any" name="number" required>
+
+            <label>Процент</label>
+            <input type="number" step="any" name="percent" required>
+
+            <label>Выберите действие</label>
+            <select name="operation">
+                <option value="find">Найти процент от числа</option>
+                <option value="increase">Увеличить число на процент</option>
+                <option value="decrease">Уменьшить число на процент</option>
+            </select>
+
+            <button type="submit">Вычислить</button>
+        </form>
+
+    {% elif slug == 'derivatives' %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <p>Дана функция: f(x) = ax³ + bx² + cx + d</p>
+
+            <label>Коэффициент a</label>
+            <input type="number" step="any" name="a" required>
+
+            <label>Коэффициент b</label>
+            <input type="number" step="any" name="b" required>
+
+            <label>Коэффициент c</label>
+            <input type="number" step="any" name="c" required>
+
+            <label>Коэффициент d</label>
+            <input type="number" step="any" name="d" required>
+
+            <label>Значение x</label>
+            <input type="number" step="any" name="x" required>
+
+            <button type="submit">Найти производную</button>
+        </form>
+
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            <strong>Ошибка:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    {% if result %}
+        <div class="result">
+            <h2>Результат вычислений</h2>
+
+            {% for item in result %}
+                <p>
+                    <strong>{{ item.label }}:</strong>
+                    {{ item.value }}
+                </p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if graph_data %}
+        <div class="result">
+            <h2>График функции</h2>
+            <canvas id="functionChart"></canvas>
+        </div>
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'home' %}" class="back-button">
+        ← Вернуться на главную
+    </a>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+function changeShape() {
+    const shape = document.getElementById('shape').value;
+
+    document.getElementById('rectangle-fields').style.display =
+        shape === 'rectangle' ? 'block' : 'none';
+
+    document.getElementById('circle-fields').style.display =
+        shape === 'circle' ? 'block' : 'none';
+}
+</script>
+
+{% if graph_data %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const graphData = JSON.parse('{{ graph_data|escapejs }}');
+
+new Chart(document.getElementById('functionChart'), {
+    type: 'line',
+    data: {
+        labels: graphData.labels,
+        datasets: [{
+            label: 'y = ax² + bx + c',
+            data: graphData.values,
+            borderWidth: 2,
+            tension: 0.2
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'x'
+                }
+            },
+            y: {
+                title: {
+                    display: true,
+                    text: 'y'
+                }
+            }
+        }
+    }
+});
+</script>
+{% endif %}
+
+{% endblock %}
